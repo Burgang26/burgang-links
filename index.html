@@ -260,8 +260,36 @@
   // Estadísticas: cada visita y cada toque en un botón o en una red se avisa a Google Analytics
   // (un evento propio por botón) y a la base de datos propia en opina.burgang.com.
   var OPINA = "https://opina.burgang.com/api/links/evento";
+  // Datos de la visita que acompañan a cada aviso. Ninguno identifica a la persona.
+  var VISITA = (function () {
+    var ua = navigator.userAgent || "", ref = document.referrer || "", origen = "";
+    // Origen: primero la marca del link (data.burgang.com/?o=qr-bombal), después de qué app o sitio viene.
+    try { origen = (new URLSearchParams(location.search).get("o") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30); } catch (e) {}
+    if (!origen) {
+      if (/Instagram/i.test(ua) || /instagram\.com/i.test(ref)) origen = "instagram";
+      else if (/TikTok|musical_ly|Bytedance/i.test(ua) || /tiktok\.com/i.test(ref)) origen = "tiktok";
+      else if (/FBAN|FBAV|FB_IAB/i.test(ua) || /facebook\.com/i.test(ref)) origen = "facebook";
+      else if (/whatsapp\.com|wa\.me/i.test(ref)) origen = "whatsapp";
+      else if (/\/\/([a-z0-9-]+\.)*google\./i.test(ref)) origen = "google";
+      else if (/\/\/(t\.co|x\.com|twitter\.com)\//i.test(ref)) origen = "x";
+      else if (ref && ref.indexOf("//" + location.hostname) < 0) origen = "otro";
+      else origen = "directo";
+    }
+    var dispositivo = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? "tablet"
+      : /Mobi|iPhone|iPod|Android/i.test(ua) ? "celular" : "computadora";
+    // Primera vez en este navegador: se recuerda con una marca local, sin cookies ni identificador.
+    var nuevo = true;
+    try { nuevo = !localStorage.getItem("bg_visto"); localStorage.setItem("bg_visto", "1"); } catch (e) {}
+    // Código al azar por cada carga de la página, para unir los toques con su visita.
+    var sesion = (Math.random().toString(36).slice(2, 12) + Date.now().toString(36)).slice(0, 20);
+    return { origen: origen, dispositivo: dispositivo, sesion: sesion, nuevo: nuevo };
+  })();
   function avisarOpina(evento) {
     if (location.hostname !== "data.burgang.com" || !navigator.sendBeacon) return;
+    evento.origen = VISITA.origen;
+    evento.dispositivo = VISITA.dispositivo;
+    evento.sesion = VISITA.sesion;
+    evento.nuevo = VISITA.nuevo;
     try { navigator.sendBeacon(OPINA, JSON.stringify(evento)); } catch (e) {}
   }
   avisarOpina({ tipo: "visita" });
