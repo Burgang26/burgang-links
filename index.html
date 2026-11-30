@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Burgang Links</title>
 <meta name="description" content="Carta digital, pedidos por WhatsApp en Bombal, Carrodilla, Guaymallén y Challao, eventos y trabajo en Burgang.">
 <meta name="theme-color" content="#ff9200">
@@ -67,7 +67,20 @@
     width: 100%;
     max-width: 580px;
     margin: 0 auto;
-    padding: 72px 20px 48px;
+    padding: calc(72px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+
+  /* Safari de iPhone pinta su barra de abajo con el color de un elemento fijo pegado
+     al borde inferior: esta franja le da el rojo del final del degradé. */
+  .franja-abajo {
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 12px;
+    background-color: var(--degrade-abajo);
+    pointer-events: none;
   }
 
   .marca {
@@ -194,6 +207,7 @@
       /* Oscurece todo lo que queda fuera de la tarjeta. */
       box-shadow: 0 0 0 100vmax var(--costados);
     }
+    .franja-abajo { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -232,6 +246,8 @@
   </ul>
 
 </main>
+
+<div class="franja-abajo" aria-hidden="true"></div>
 
 <script>
   // Si algún ícono no cargó a los 4 segundos, se muestra el nombre de la red en su lugar.
