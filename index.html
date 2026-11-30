@@ -257,12 +257,21 @@
 <div class="franja-abajo" aria-hidden="true"></div>
 
 <script>
-  // Google Analytics: cada toque en un botón o en una red se registra como un evento propio.
+  // Estadísticas: cada visita y cada toque en un botón o en una red se avisa a Google Analytics
+  // (un evento propio por botón) y a la base de datos propia en opina.burgang.com.
+  var OPINA = "https://opina.burgang.com/api/links/evento";
+  function avisarOpina(evento) {
+    if (location.hostname !== "data.burgang.com" || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon(OPINA, JSON.stringify(evento)); } catch (e) {}
+  }
+  avisarOpina({ tipo: "visita" });
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[data-evento]") : null;
-    if (a && typeof gtag === "function") {
+    if (!a) return;
+    if (typeof gtag === "function") {
       gtag("event", a.dataset.evento, { boton: a.textContent.trim() });
     }
+    avisarOpina({ tipo: "clic", boton: a.id });
   });
 </script>
 <script>
