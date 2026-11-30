@@ -2,6 +2,13 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD57Z7J5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Burgang Links</title>
 <meta name="description" content="Carta digital, pedidos por WhatsApp en Bombal, Carrodilla, Guaymallén y Challao, eventos y trabajo en Burgang.">
@@ -229,26 +236,35 @@
 
   <!-- BOTONES: para cambiar uno, editá el href (destino) o el texto. Para sumar uno, copiá una línea. -->
   <nav class="links" aria-label="Links de Burgang">
-    <a class="link" href="https://drive.google.com/file/d/1wolt1ubhTViZwPx4zsshz_ktjvuCHhCg/view?usp=drive_link">CARTA DIGITAL</a>
-    <a class="link" href="https://wa.link/z6fcdp">PEDI EN BOMBAL</a>
-    <a class="link" href="https://wa.me/message/TE6KRMRCLK7QH1">PEDI EN CARRODILLA</a>
-    <a class="link" href="https://wa.me/5492617741304">PEDI EN GUAYMALLEN</a>
-    <a class="link" href="https://acortar.link/z9PIaN">PEDI EN CHALLAO</a>
-    <a class="link" href="https://wa.link/hnd9vx">LA GANG EN TU EVENTO</a>
-    <a class="link" href="https://docs.google.com/forms/d/12FHZD4BAdYATi4kMQGTRYpSEfMtwHwuPidSuwGR2LUQ/edit">TRABAJA EN LA GANG 👇🏽</a>
+    <a class="link" id="carta-digital" data-evento="clic_carta_digital" href="https://drive.google.com/file/d/1wolt1ubhTViZwPx4zsshz_ktjvuCHhCg/view?usp=drive_link">CARTA DIGITAL</a>
+    <a class="link" id="pedi-bombal" data-evento="clic_pedi_bombal" href="https://wa.link/z6fcdp">PEDI EN BOMBAL</a>
+    <a class="link" id="pedi-carrodilla" data-evento="clic_pedi_carrodilla" href="https://wa.me/message/TE6KRMRCLK7QH1">PEDI EN CARRODILLA</a>
+    <a class="link" id="pedi-guaymallen" data-evento="clic_pedi_guaymallen" href="https://wa.me/5492617741304">PEDI EN GUAYMALLEN</a>
+    <a class="link" id="pedi-challao" data-evento="clic_pedi_challao" href="https://acortar.link/z9PIaN">PEDI EN CHALLAO</a>
+    <a class="link" id="evento" data-evento="clic_evento" href="https://wa.link/hnd9vx">LA GANG EN TU EVENTO</a>
+    <a class="link" id="trabaja" data-evento="clic_trabaja" href="https://docs.google.com/forms/d/12FHZD4BAdYATi4kMQGTRYpSEfMtwHwuPidSuwGR2LUQ/edit">TRABAJA EN LA GANG 👇🏽</a>
   </nav>
 
   <!-- REDES: data-icon es el nombre del ícono en Font Awesome Free (fontawesome.com, CC BY 4.0). -->
   <ul class="redes" aria-label="Redes de Burgang">
-    <li><a href="https://x.com/BurgangAr" data-icon="faXTwitter"><span>X</span></a></li>
-    <li><a href="https://instagram.com/burgang.ar" data-icon="faInstagram"><span>Instagram</span></a></li>
-    <li><a href="https://tiktok.com/@burgang.ar" data-icon="faTiktok"><span>TikTok</span></a></li>
+    <li><a href="https://x.com/BurgangAr" id="red-x" data-evento="clic_x" data-icon="faXTwitter"><span>X</span></a></li>
+    <li><a href="https://instagram.com/burgang.ar" id="red-instagram" data-evento="clic_instagram" data-icon="faInstagram"><span>Instagram</span></a></li>
+    <li><a href="https://tiktok.com/@burgang.ar" id="red-tiktok" data-evento="clic_tiktok" data-icon="faTiktok"><span>TikTok</span></a></li>
   </ul>
 
 </main>
 
 <div class="franja-abajo" aria-hidden="true"></div>
 
+<script>
+  // Google Analytics: cada toque en un botón o en una red se registra como un evento propio.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-evento]") : null;
+    if (a && typeof gtag === "function") {
+      gtag("event", a.dataset.evento, { boton: a.textContent.trim() });
+    }
+  });
+</script>
 <script>
   // Si algún ícono no cargó a los 4 segundos, se muestra el nombre de la red en su lugar.
   setTimeout(function () {
